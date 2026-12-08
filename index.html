@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Modular Medical, Inc. (Nasdaq: MODD) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Modular Medical (Nasdaq: MODD) investor relations page. Not affiliated with Modular Medical, Inc.; the official IR site is https://ir.modular-medical.com/.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&amp;family=Mulish:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#001f54,#00aedf" --strategy full-palette  (full-palette)
+     accent   #00aedf oklch(0.70 0.135 226.9)
+     deep     #001f54 oklch(0.258 0.103 259.7)
+     measured: white on --accent-ink 6.95:1, --accent-ink on --paper 6.75:1, --text-mid on --tint 5.65:1 */
+  --H: 259.7; --Hn: 259.7;
+  --accent:        oklch(0.70 0.135 226.9); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.70 0.135 226.9 / 0.14);
+  --accent-lt:     oklch(0.86 0.090 226.9); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.088 226.9); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.077 226.9); /* hover */
+  --ink:           oklch(0.26 0.030 259.7); /* headings */
+  --deep:          oklch(0.258 0.103 259.7); /* permanently dark band; real */
+  --deep-2:        oklch(0.188 0.075 259.7); /* gravest band / footer */
+  --paper:         oklch(0.99 0.004 259.7);
+  --card:          oklch(0.996 0.001 259.7);
+  --tint:          oklch(0.965 0.016 259.7); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 259.7); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.030 259.7);
+  --text-mid:      oklch(0.49 0.030 259.7);
+  --line:          oklch(0.30 0.010 259.7 / 0.13);
+  --line-d:        oklch(0.98 0.009 259.7 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.077 226.9 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.009 259.7 / 0.05);
+  --serif:         'Urbanist', system-ui, sans-serif;
+  --sans:          'Mulish', system-ui, sans-serif;
+  --mono:          'Geist Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:layer */
+/* ===== Modular Medical: visible layer. full-bleed-split, Urbanist / Mulish / Geist Mono, full-palette navy #001f54 + cyan #00aedf ===== */
+:root{
+  --display: var(--serif);
+  --cy-2: oklch(0.82 0.100 226.9);   /* middle ring: lighter real cyan */
+  --cy-3: oklch(0.93 0.045 226.9);   /* inner ring */
+  --muted-d: oklch(0.82 0.03 259.7); /* body text on navy: 9.9:1 on --deep */
+  --field-ink: oklch(0.258 0.103 259.7); /* = --deep, text on the cyan field: 6.13:1 */
+}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.0;font-weight:700}
+h2{font-size:clamp(1.9rem,3.4vw,2.85rem);line-height:1.04}
+body{font-size:17px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.site-nav .brand img,.nav-inner img{height:44px;width:auto}
+.site-nav{background:var(--deep);border-bottom-color:oklch(1 0 0 / .08)}
+.site-nav .nav-links a:not(.btn){color:var(--muted-d)}
+.site-nav .nav-links a:not(.btn):hover,.site-nav .nav-links a.active{color:#fff}
+.site-nav .nav-burger span{background:#fff}
+.site-nav :focus-visible{outline-color:var(--accent-lt)}
+.site-nav .btn-primary{background:var(--accent-lt);color:var(--deep)}
+.site-nav .btn-primary:hover{background:#fff}
+@media (max-width:900px){ .nav-links{background:var(--deep)!important;border-bottom-color:oklch(1 0 0 / .1)!important} }
+.concept-note{background:var(--tint);color:var(--accent-ink-d)}
+
+/* footnotes */
+sup.fn{font:500 .62em/0 var(--mono);vertical-align:super;margin-left:1px}
+sup.fn a{color:var(--accent-ink);text-decoration:none;padding:0 1px}
+sup.fn a:hover{text-decoration:underline}
+sup.fn.sep{margin-left:0} sup.fn.sep::before{content:",";color:inherit;margin-right:1px}
+.sec-dark sup.fn a,.field-navy sup.fn a{color:var(--accent-lt)}
+.field-cyan sup.fn a{color:var(--field-ink)}
+
+/* ===== E10 split, recoloured ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;padding:0;min-height:min(86vh,820px)}
+.split.flip > .half:first-child{order:2}
+.half{position:relative;padding:clamp(56px,7vw,104px) clamp(22px,5vw,72px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.half-in{width:100%;max-width:540px;position:relative;z-index:1}
+.split:not(.flip) > .half:first-child .half-in,.split.flip > .half:last-child .half-in{margin-left:auto}
+.split:not(.flip) > .half:last-child .half-in,.split.flip > .half:first-child .half-in{margin-right:auto}
+.half.photo{padding:0;margin:0;overflow:hidden;background:var(--deep)}
+.half.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.half.photo:hover img{transform:scale(1.015)}
+.half.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 22px 14px;font-family:var(--mono);font-size:.66rem;letter-spacing:.03em;line-height:1.5;color:#fff;background:linear-gradient(to top,oklch(0.16 0.05 259.7/.88),oklch(0.16 0.05 259.7/0))}
+.half p + p{margin-top:16px}
+.half h2{margin-bottom:18px}
+
+/* ===== hero ===== */
+.hero{min-height:min(92vh,860px)}
+.field-navy{background-color:var(--deep);color:var(--muted-d);overflow:hidden}
+.field-navy h1{color:#fff}
+.field-navy .eyebrow{color:var(--accent-lt)} .field-navy .eyebrow::before{background:var(--accent)}
+.field-navy .lead{color:var(--muted-d);margin-top:20px}
+.field-navy :focus-visible{outline-color:var(--accent-lt)}
+.hero-rings{position:absolute;width:min(78vw,820px);aspect-ratio:1;left:-34%;bottom:-38%;pointer-events:none}
+.hr{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:.22;stroke-dasharray:62 38;transform-origin:300px 300px}
+.hr2{stroke-dasharray:44 56;opacity:.18} .hr3{stroke-dasharray:30 70;opacity:.26} .hr4{stroke-dasharray:100 0;opacity:.14}
+.rings-motif .hr1.spin-motif{animation:spin-motif 90s linear infinite}
+.rings-motif .hr2.spin-motif{animation:spin-motif 70s linear infinite reverse}
+.rings-motif .hr3.spin-motif{animation:spin-motif 55s linear infinite}
+.hr-core{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:.3;transform-origin:300px 300px}
+.pulse-motif{animation:pulse-motif 4.8s var(--ease) infinite}
+@keyframes spin-motif{to{transform:rotate(360deg)}}
+@keyframes pulse-motif{0%,100%{transform:scale(1);opacity:.3}50%{transform:scale(1.22);opacity:.12}}
+#hero-motif.paused *{animation-play-state:paused}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn-light{background:var(--accent-lt);color:var(--deep)} .btn-light:hover{background:#fff}
+.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px;padding-top:24px;border-top:1px solid oklch(1 0 0 / .14)}
+.proofs dt{font:600 clamp(1.15rem,1.7vw,1.45rem)/1.1 var(--display);color:#fff;letter-spacing:-.01em}
+.proofs dd{font-size:.84rem;line-height:1.45;margin-top:8px;color:var(--muted-d)}
+.hero .half.photo img{object-position:50% 38%}
+
+/* ===== market: statement field ===== */
+.field-cyan{background-color:var(--accent);color:var(--field-ink)}
+.field-cyan .big{font:700 clamp(6rem,15vw,12.5rem)/.86 var(--display);letter-spacing:-.05em;color:var(--field-ink);font-variant-numeric:tabular-nums}
+.field-cyan .big-cap{font:600 clamp(1.15rem,1.9vw,1.55rem)/1.3 var(--display);margin-top:22px;max-width:22ch;color:var(--field-ink)}
+.field-src{font:500 .7rem/1.5 var(--mono);letter-spacing:.03em;margin-top:22px;max-width:40ch;color:var(--field-ink)}
+.field-cyan :focus-visible{outline-color:var(--deep)}
+
+/* ===== pivot ===== */
+.pivot .half.photo{background:var(--deep)}
+.pivot .half.photo img{object-position:50% 50%}
+.feats{list-style:none;margin-top:28px;border-top:1px solid var(--tint-2)}
+.feats li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:15px 0;border-bottom:1px solid var(--tint-2);font-size:.97rem}
+.feats .n{font:500 .78rem/1.9 var(--mono);color:var(--accent-ink)}
+
+/* ===== launch: signature ring footprint ===== */
+.ring-half{background:transparent;align-items:center}
+.launch-fig{width:min(100%,520px);margin:0 0 0 auto}
+.launch-fig svg{width:100%;height:auto;overflow:visible}
+.trk{fill:none;stroke:oklch(1 0 0 / .08);stroke-width:34}
+.arc{fill:none;stroke-width:34;stroke-linecap:butt;stroke-dasharray:var(--to) 100}
+.a1{stroke:var(--accent)} .a2{stroke:var(--cy-2)} .a3{stroke:var(--cy-3)}
+.tick{fill:none;stroke:var(--deep);stroke-width:36;stroke-dasharray:.8 99.2}
+.launch-fig.in .ring-motif{animation:ringgrow-motif 1.8s var(--ease) .25s backwards}
+@keyframes ringgrow-motif{from{stroke-dasharray:var(--from) 100}}
+.rc-num{font:700 112px/1 var(--display);fill:#fff;letter-spacing:-4px}
+.rc-lbl{font:500 16px/1 var(--mono);fill:var(--accent-lt);letter-spacing:2px;text-transform:uppercase}
+.launch .half-in{max-width:520px}
+.legend{list-style:none;margin:24px 0 10px;border-top:1px solid var(--line-d)}
+.legend li{display:grid;grid-template-columns:14px 132px minmax(0,1fr);gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line-d)}
+.sw{width:14px;height:14px;border-radius:50%;display:block;transform:translateY(2px)}
+.s1{background:var(--accent)} .s2{background:var(--cy-2)} .s3{background:var(--cy-3)}
+.lv{font:600 1.2rem/1.2 var(--display);color:#fff;white-space:nowrap}
+.lt{font-size:.9rem;line-height:1.45;color:var(--muted-d)}
+.legend-note{font:500 .7rem/1.55 var(--mono);letter-spacing:.02em;color:var(--muted-d);margin-bottom:22px}
+.launch p{color:var(--muted-d)}
+
+/* ===== team ===== */
+
+.team .half.photo img{object-position:50% 22%;filter:grayscale(1) contrast(1.04)}
+.people{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+.person{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--tint-2);border-radius:12px;transition:border-color .25s var(--ease),transform .25s var(--ease)}
+.person:hover{border-color:var(--accent);transform:translateY(-2px)}
+.person img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;filter:grayscale(1)}
+.person h3{font-size:1.12rem;letter-spacing:-.01em}
+.person .role{font:500 .72rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);margin:3px 0 6px}
+.person p{font-size:.86rem;line-height:1.45}
+.council{font-size:.95rem;color:var(--text-mid)}
+
+/* ===== financials ===== */
+.fin-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:36px}
+.fin-head h2{margin-bottom:16px}
+.fin-fig{background:var(--deep);color:var(--muted-d);border-radius:14px;padding:30px 30px 28px;position:relative;overflow:hidden}
+.fin-fig::after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;border:26px solid var(--accent);opacity:.9;z-index:0}
+.fin-fig > *{position:relative;z-index:1}
+.fin-fig .big{font:700 clamp(3rem,6vw,4.6rem)/.9 var(--display);color:#fff;letter-spacing:-.04em;position:relative}
+.fin-fig .big-cap{font-size:.88rem;line-height:1.5;margin-top:14px;position:relative;max-width:34ch}
+.fin-fig sup.fn a{color:var(--accent-lt)}
+.fin th[scope="row"]{font-weight:600;color:var(--ink)}
+table.fin th.num{text-align:right;white-space:nowrap;line-height:1.35}
+.fin-note{margin-top:18px;font-size:.88rem;color:var(--text-mid);max-width:96ch}
+.fin-note a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+
+/* ===== investors ===== */
+.investors .half.photo img{object-position:46% 50%}
+.iv-cta{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 34px}
+.news-h,.contact h3{font:500 .72rem/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-mid);margin-bottom:8px}
+.news{list-style:none;border-top:1px solid var(--tint-2)}
+.news li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--tint-2);align-items:baseline}
+.news time{font:500 .74rem/1.4 var(--mono);color:var(--text-mid);white-space:nowrap}
+.news a{font-size:.92rem;line-height:1.4;color:var(--ink);text-decoration:underline;text-decoration-color:var(--tint-2);text-underline-offset:4px;transition:text-decoration-color .2s var(--ease),color .2s var(--ease)}
+.news a:hover{color:var(--accent-ink);text-decoration-color:var(--accent)}
+.contact{margin-top:30px}
+.contact p{font-size:.92rem;margin-top:6px}
+.contact a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+
+/* ===== footer ===== */
+.foot-brand{margin:0} .foot-mark{height:48px;width:auto}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;padding-bottom:28px;border-bottom:1px solid var(--line-d)}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0}
+.footer-links a{color:var(--muted-d);font-size:.86rem;text-decoration:underline;text-decoration-color:oklch(0.86 0.09 226.9 / .5);text-underline-offset:4px}
+.sources-wrap{padding-top:26px}
+.sources-h{font:500 .72rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-lt);margin:0 0 10px}
+.sources{padding-left:22px;font-size:.78rem;line-height:1.6;color:oklch(0.74 0.02 259.7);max-width:110ch}
+.sources li{margin-bottom:6px}
+.sources a{color:oklch(0.86 0.06 226.9);text-decoration:underline;text-underline-offset:3px}
+.sources li:target{background:oklch(1 0 0 / .06);outline:1px solid var(--accent)}
+
+/* ===== responsive ===== */
+@media (max-width:1100px){ .proofs{grid-template-columns:minmax(0,1fr);gap:14px} .proofs div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:baseline} .proofs dd{margin-top:0} }
+@media (max-width:900px){
+  .split{grid-template-columns:minmax(0,1fr);min-height:0}
+  .split.flip > .half:first-child{order:0}
+  .half.photo{aspect-ratio:3/2;max-height:360px}
+  .half-in{max-width:none;margin:0!important}
+  .hero .half.photo{order:-1;max-height:300px}
+  .hero .half.photo img{object-position:50% 44%}
+  .hero-rings{width:140vw;left:-60%;bottom:-50%}
+  .field-cyan{padding-top:48px;padding-bottom:48px}
+  .launch-fig{margin:0 auto;width:min(100%,420px)}
+  .ring-half{padding-bottom:12px}
+  .team .half.photo{aspect-ratio:4/3;max-height:380px}
+  .fin-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .fin-fig::after{width:130px;height:130px;right:-56px;top:-56px;border-width:18px}
+  .fin-fig .big-cap{max-width:none}
+  .launch .half:not(.ring-half){padding-top:24px}
+}
+@media (max-width:560px){
+  .proofs div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .legend li{grid-template-columns:14px minmax(0,1fr);gap:4px 12px}
+  .legend .lt{grid-column:2}
+  .news li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .hero-cta .btn,.iv-cta .btn{width:100%;justify-content:center}
+}
+@media print{ .field-navy,.fin-fig{background-color:#fff!important;color:#000!important} .field-navy *,.fin-fig *{color:#000!important} .hero-rings,.fin-fig::after{display:none} }
+
+.nav-tick{color:var(--accent-lt);border-color:oklch(0.86 0.09 226.9 / .35)}
+@media (max-width:560px){ .people{grid-template-columns:minmax(0,1fr)} .person{grid-template-columns:64px minmax(0,1fr)} }
+
+/* ===== design pass (impeccable bolder, inline 2026-12-08): proportion, scale, the ring echo ===== */
+h1{font-size:clamp(2.8rem,5.6vw,5.2rem);font-weight:800;letter-spacing:-.035em;line-height:.96}
+.field-navy .lead{font-size:clamp(1.05rem,1.5vw,1.22rem)}
+.hero-rings{width:min(96vw,980px);left:-38%;bottom:-52%}
+.hr{stroke-width:1.6;opacity:.34} .hr2{opacity:.28} .hr3{opacity:.4} .hr4{opacity:.22}
+.hr-core{opacity:.45;stroke-width:2}
+.feats .n{font:700 1.5rem/1 var(--display);color:var(--accent-ink);letter-spacing:-.02em;padding-top:2px}
+.feats li{grid-template-columns:52px minmax(0,1fr)}
+.field-cyan .big{font-weight:800}
+@media (min-width:901px){
+  .hero{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+  .market{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
+  .launch{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .team{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
+  .investors{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+}
+.iv-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.iv-cta .btn{justify-content:center}
+.iv-cta .btn-primary{grid-column:1/-1}
+@media (max-width:560px){ .iv-cta{grid-template-columns:minmax(0,1fr)} }
+@media (min-width:901px){ .investors .half:not(.photo){padding-top:72px;padding-bottom:64px} .investors .half-in{max-width:620px} }
+.hero-rings{max-width:none;width:860px;height:860px;left:-330px;bottom:-400px}
+@media (max-width:900px){ .hero-rings{width:640px;height:640px;left:-300px;bottom:-330px} }
+/* mc:surface */
+/* ===== Surface system: the Pivot ring, printed at three polarities (ir-build.md 5a) =====
+   Derived from the signature: the bolus button's concentric rings. White stock carries a printed
+   head wash and dark trim rules; tinted stock carries BLIND WHITE rings (polarity flip: white lifts
+   contrast on a tint); dark stock carries the same rings in negative at .05 alpha. Layer order on
+   light stock: washes FIRST (on top), ink LAST (under). Do not reorder to fix the order. */
+:root{
+  --sheet-edge: oklch(0.40 0.077 226.9 / 0.26);  /* trim rules: 11px inside each band edge, inside the 22px gutter, no glyph reaches */
+  --blind:      oklch(1 0 0 / 0.50);
+  --blind-k:    oklch(1 0 0 / 0.85);
+  --sheet-neg:  oklch(0.98 0.009 259.7 / 0.05);
+  --ring-step:  28px;
+}
+/* white stock: head wash on top, trim rules under */
+.sec-white{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to bottom, var(--tint) 0, oklch(0.99 0.004 259.7 / 0) 240px),
+    linear-gradient(var(--sheet-edge), var(--sheet-edge)),
+    linear-gradient(var(--sheet-edge), var(--sheet-edge));
+  background-size:100% 100%, 1px 100%, 1px 100%;
+  background-position:0 0, 11px 0, calc(100% - 11px) 0;
+  background-repeat:no-repeat;
+}
+/* tinted stock: blind white rings radiating from the far corner, then blind trim rules */
+.sec-tint{
+  background-color:var(--tint);
+  background-image:
+    radial-gradient(circle at 100% 100%, oklch(0.965 0.016 259.7 / 0) 0, var(--tint) 78%),
+    repeating-radial-gradient(circle at 100% 100%, var(--blind) 0 2px, oklch(1 0 0 / 0) 2px var(--ring-step)),
+    linear-gradient(var(--blind-k), var(--blind-k)),
+    linear-gradient(var(--blind-k), var(--blind-k));
+  background-size:100% 100%, 100% 100%, 1px 100%, 1px 100%;
+  background-position:0 0, 0 0, 11px 0, calc(100% - 11px) 0;
+  background-repeat:no-repeat;
+}
+/* dark stock: negative rings centred on the signature figure (left half), negative trim rules */
+.sec-dark{
+  background-color:var(--deep);
+  background-image:
+    radial-gradient(circle at 25% 50%, oklch(0.30 0.11 259.7 / .9) 0, oklch(0.258 0.103 259.7 / 0) 46%),
+    repeating-radial-gradient(circle at 25% 50%, var(--sheet-neg) 0 1px, oklch(1 0 0 / 0) 1px 38px),
+    linear-gradient(oklch(1 0 0 / .08), oklch(1 0 0 / .08)),
+    linear-gradient(oklch(1 0 0 / .08), oklch(1 0 0 / .08));
+  background-size:100% 100%, 100% 100%, 1px 100%, 1px 100%;
+  background-position:0 0, 0 0, 11px 0, calc(100% - 11px) 0;
+  background-repeat:no-repeat;
+}
+/* hero navy field: two low-alpha brand fields, cyan from the ring corner, deep at the seam */
+.field-navy{
+  background-image:
+    radial-gradient(120% 80% at 0% 100%, oklch(0.70 0.135 226.9 / .16) 0, oklch(0.70 0.135 226.9 / 0) 60%),
+    linear-gradient(100deg, oklch(0.22 0.09 259.7) 0, var(--deep) 70%);
+}
+/* cyan statement field: a quiet sheen, rings echo at the bottom corner */
+.field-cyan{
+  background-image:
+    radial-gradient(90% 70% at 85% 0%, oklch(0.78 0.12 226.9 / .55) 0, oklch(0.78 0.12 226.9 / 0) 70%),
+    repeating-radial-gradient(circle at 100% 100%, oklch(1 0 0 / .14) 0 1px, oklch(1 0 0 / 0) 1px 34px);
+}
+.table-scroll{background:var(--card)}   /* table cells are transparent; never paint a band behind data */
+.site-nav{background-image:linear-gradient(to bottom, oklch(0.22 0.09 259.7), var(--deep))}
+@media print{ .sec-white,.sec-tint,.sec-dark,.field-navy,.field-cyan,.site-nav{background-image:none} }
+@media (forced-colors:active){ /* background-image dropped: bands fall back to their background-color, text to system colours */ .field-cyan,.field-navy{forced-color-adjust:auto} }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Modular Medical, Inc. Official investor relations: <a href="https://ir.modular-medical.com/" target="_blank" rel="noopener">ir.modular-medical.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#main"><span class="nav-logo"><img src="img/logo.svg" alt="Modular Medical" width="141" height="62"></span><span class="nav-tick">Nasdaq: MODD</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#market">Almost pumpers</a></li>
+        <li><a href="#pivot">Pivot</a></li>
+        <li><a href="#launch">Launch</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#financials">Financials</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001074871&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://storage.googleapis.com/investably-app-documents/iYqh7TjYLZSij5q7l1Qh/documents/MODD-Investor-Presentation%20Dec-2026.pdf" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="top" class="split hero" aria-labelledby="hero-h">
+  <div class="half field-navy">
+    <svg id="hero-motif" class="hero-rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+      <g class="rings-motif">
+        <circle cx="300" cy="300" r="290" pathLength="100" class="hr hr1 spin-motif"/>
+        <circle cx="300" cy="300" r="226" pathLength="100" class="hr hr2 spin-motif"/>
+        <circle cx="300" cy="300" r="162" pathLength="100" class="hr hr3 spin-motif"/>
+        <circle cx="300" cy="300" r="98" pathLength="100" class="hr hr4"/>
+      </g>
+      <circle cx="300" cy="300" r="40" class="hr-core pulse-motif"/>
+    </svg>
+    <div class="half-in">
+      <p class="eyebrow reveal">Nasdaq: MODD &middot; San Diego</p>
+      <h1 id="hero-h" class="reveal" style="--d:.06s">Insulin delivery for the almost pumpers.</h1>
+      <p class="lead reveal" style="--d:.12s">Modular Medical is commercializing Pivot, an FDA-cleared tubeless patch pump designed to make insulin pump therapy easy to learn, use and afford for people with diabetes who still rely on multiple daily injections.<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></p>
+      <div class="hero-cta reveal" style="--d:.18s">
+        <a class="btn btn-light" href="https://storage.googleapis.com/investably-app-documents/iYqh7TjYLZSij5q7l1Qh/documents/MODD-Investor-Presentation%20Dec-2026.pdf" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost-light" href="https://www.sec.gov/Archives/edgar/data/1074871/000121390026120811/0001213900-26-120811-index.htm" target="_blank" rel="noopener">Explore Quarterly Results</a>
+      </div>
+      <dl class="proofs reveal" style="--d:.24s">
+        <div><dt>Apr 9, 2026</dt><dd>FDA 510(k) clearance for Pivot<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></dd></div>
+        <div><dt>182M+ lives</dt><dd>in the networks of the three largest US PBMs, all now under agreement<sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup></dd></div>
+        <div><dt>5 &rarr; 15</dt><dd>US launch markets today, and planned for 2027<sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup></dd></div>
+      </dl>
+    </div>
+  </div>
+  <figure class="half photo">
+    <img src="img/pivot-on-arm.jpg" width="1000" height="1500" alt="A hand pressing the Pivot tubeless patch pump onto the back of an upper arm">
+    <figcaption>Pivot worn on the upper arm. Company photograph, modularmedical.com.</figcaption>
+  </figure>
+</section>
+
+<section id="market" class="split sec-white market" aria-labelledby="mk-h">
+  <div class="half"><div class="half-in">
+    <p class="eyebrow reveal">The almost pumpers</p>
+    <h2 id="mk-h" class="reveal" style="--d:.06s">Most people who need insulin every day still inject it.</h2>
+    <p class="reveal" style="--d:.12s">Of the 4.88 million Americans who require daily insulin, 80% rely on multiple daily injections and 20% use a pump, according to Seagrove Partners estimates in the company's presentation.<sup class="fn"><a href="#fn-2">2</a></sup> Clinicians describe about a quarter of their injection patients as &ldquo;almost pumpers&rdquo;: people who understand the benefits of pump therapy but want something simpler, without all the bells and whistles.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+    <p class="reveal" style="--d:.18s">Modular Medical sizes that group as a potential $3 billion US market. In a study the company commissioned from Thrivable, with more than 540 people with diabetes, nine in ten injection users said they are open to a simpler way to deliver insulin.<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup></p>
+  </div></div>
+  <div class="half field-cyan" data-breath>
+    <div class="half-in">
+      <p class="big reveal">80%</p>
+      <p class="big-cap reveal" style="--d:.08s">of insulin-dependent Americans rely on multiple daily injections rather than a pump.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+      <p class="field-src reveal" style="--d:.14s">Seagrove Partners, August 2024 Bluebook, as cited in the company's December 2026 presentation</p>
+    </div>
+  </div>
+</section>
+
+<section id="pivot" class="split sec-tint pivot" aria-labelledby="pv-h">
+  <figure class="half photo">
+    <img src="img/pivot-two-pumps.jpg" width="563" height="612" loading="lazy" alt="Two hands each holding a Pivot pump with its insulin cartridge">
+    <figcaption>Pivot pump and cartridge. Company photograph, pivotpump.com.</figcaption>
+  </figure>
+  <div class="half"><div class="half-in">
+    <p class="eyebrow reveal">Pivot</p>
+    <h2 id="pv-h" class="reveal" style="--d:.06s">A two-part patch pump with the bolus on a button.</h2>
+    <p class="reveal" style="--d:.12s">Pivot pairs a 90-day reusable pump with a 3-day cartridge holding a full-sized 3 ml reservoir. The pump is removable, and it pairs with a mobile app over low-power Bluetooth and NFC.<sup class="fn"><a href="#fn-2">2</a></sup><sup class="fn sep"><a href="#fn-3">3</a></sup></p>
+    <ol class="feats reveal" style="--d:.18s">
+      <li><span class="n">01</span><span>Push the button on the pump to bolus. No external controller is required.</span></li>
+      <li><span class="n">02</span><span>No charging and no battery replacement.</span></li>
+      <li><span class="n">03</span><span>Built on the company's patent-protected MODD pumping mechanism, which delivers insulin in small increments as needed rather than at fixed five-minute intervals.<sup class="fn"><a href="#fn-2">2</a></sup></span></li>
+      <li><span class="n">04</span><span>FDA-cleared software enhancements, announced September 3, 2026, let users customize the insulin delivered with each button push.<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup></span></li>
+    </ol>
+  </div></div>
+</section>
+
+<section id="launch" class="split sec-dark launch" aria-labelledby="ln-h">
+  <div class="half ring-half">
+    <figure class="launch-fig reveal" data-viz role="img" aria-labelledby="ring-cap">
+      <svg viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+        <g transform="rotate(-90 260 260)">
+          <circle cx="260" cy="260" r="214" class="trk"/>
+          <circle cx="260" cy="260" r="164" class="trk"/>
+          <circle cx="260" cy="260" r="114" class="trk"/>
+          <circle cx="260" cy="260" r="214" pathLength="100" class="arc a1 ring-motif" style="--from:14;--to:31"/>
+          <circle cx="260" cy="260" r="164" pathLength="100" class="arc a2 ring-motif" style="--from:15;--to:45"/>
+          <circle cx="260" cy="260" r="114" pathLength="100" class="arc a3 ring-motif" style="--from:21;--to:57"/>
+          <circle cx="260" cy="260" r="214" pathLength="100" class="tick" style="stroke-dashoffset:-13.4"/>
+          <circle cx="260" cy="260" r="164" pathLength="100" class="tick" style="stroke-dashoffset:-14.4"/>
+          <circle cx="260" cy="260" r="114" pathLength="100" class="tick" style="stroke-dashoffset:-20.4"/>
+        </g>
+        <text x="260" y="262" class="rc-num" text-anchor="middle">15</text>
+        <text x="260" y="298" class="rc-lbl" text-anchor="middle">markets</text>
+        <text x="260" y="322" class="rc-lbl" text-anchor="middle">in 2027</text>
+      </svg>
+      <figcaption id="ring-cap" class="sr-only">Planned 15-market footprint versus the initial five markets: 31% of the highest-volume insulin pump prescribers, up from 14%; 45% of new insulin pump starts, up from 15%; 57% of high-affinity prescribers, up from 21%.</figcaption>
+    </figure>
+  </div>
+  <div class="half"><div class="half-in">
+    <p class="eyebrow reveal">Launch</p>
+    <h2 id="ln-h" class="reveal" style="--d:.06s">From five launch markets to 15 in 2027.</h2>
+    <p class="reveal" style="--d:.12s">Pivot's rollout began in October 2026 in five strategically selected US markets. The company plans to add ten more in 2027, which by its analysis of claims data would reach:<sup class="fn"><a href="#fn-2">2</a></sup><sup class="fn sep"><a href="#fn-5">5</a></sup></p>
+    <ul class="legend reveal" style="--d:.18s">
+      <li><i class="sw s1" aria-hidden="true"></i><span class="lv">14% &rarr; 31%</span><span class="lt">of the nation's highest-volume insulin pump prescribers</span></li>
+      <li><i class="sw s2" aria-hidden="true"></i><span class="lv">15% &rarr; 45%</span><span class="lt">of all new insulin pump starts</span></li>
+      <li><i class="sw s3" aria-hidden="true"></i><span class="lv">21% &rarr; 57%</span><span class="lt">of prescribers with a high affinity for new brands among injection patients</span></li>
+    </ul>
+    <p class="legend-note reveal" style="--d:.2s">Ring ticks mark the five launch markets; full arcs mark the 15-market plan. PurpleLab claims data, 24 months ended June 2025.</p>
+    <p class="reveal" style="--d:.24s">Access is in place for the rollout. Modular Medical has agreements with all three of the nation's largest pharmacy benefit managers, whose networks cover more than 182 million lives and process about 80% of US prescription claims; coverage for each patient follows the health plan's formulary.<sup class="fn"><a href="#fn-4">4</a></sup></p>
+  </div></div>
+</section>
+
+<section id="team" class="split flip sec-white team" aria-labelledby="tm-h">
+  <figure class="half photo">
+    <img src="img/paul-diperna.jpg" width="572" height="662" loading="lazy" alt="Portrait of Paul DiPerna, founder and president of Modular Medical">
+    <figcaption>Paul DiPerna, Founder &amp; President. Company photograph, modularmedical.com.</figcaption>
+  </figure>
+  <div class="half"><div class="half-in">
+    <p class="eyebrow reveal">Leadership</p>
+    <h2 id="tm-h" class="reveal" style="--d:.06s">Founded by the designer of the t:slim pump.</h2>
+    <p class="reveal" style="--d:.12s">Paul DiPerna founded Tandem Diabetes in 2005 and invented and designed its t:slim insulin pump. Over 30 years in medical devices he has led more than ten projects to FDA approval.<sup class="fn"><a href="#fn-9" id="fr-9">9</a></sup><sup class="fn sep"><a href="#fn-2">2</a></sup></p>
+    <ul class="people reveal" style="--d:.18s">
+      <li class="person"><img src="img/james-besser.jpg" width="572" height="662" loading="lazy" alt="Portrait of James (Jeb) Besser"><div><h3>James (Jeb) Besser</h3><p class="role">Chief Executive Officer</p><p>Managing member of Manchester Management LLC, the largest shareholder.</p></div></li>
+      <li class="person"><img src="img/kevin-schmid.jpg" width="572" height="662" loading="lazy" alt="Portrait of Kevin Schmid"><div><h3>Kevin Schmid</h3><p class="role">Chief Operating Officer</p><p>Former VP of Manufacturing &amp; Drug Delivery Systems, Insulet.</p></div></li>
+    </ul>
+    <p class="council reveal" style="--d:.24s">The Pivot Innovation Council, formed in July 2026, is chaired by Robert Gabbay, MD, PhD, FACP, who has held executive leadership roles at the American Diabetes Association and Harvard's Joslin Diabetes Center.<sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup> Modular Medical has partnered with Inizio for provider engagement and commercialization.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+  </div></div>
+</section>
+
+<section id="financials" class="sec-tint fin" aria-labelledby="fn-h">
+  <div class="wrap">
+    <div class="fin-head">
+      <div>
+        <p class="eyebrow reveal">Financial snapshot</p>
+        <h2 id="fn-h" class="reveal" style="--d:.06s">Operating expenses down 9% from a year earlier.</h2>
+        <p class="reveal" style="--d:.12s">For the quarter ended September 30, 2026, operating expenses were $7.1M, compared with $7.8M a year earlier (9% lower, calculated), and net loss was $7.1M, compared with $7.8M. Pivot shipments began in June 2026; the company has not yet recorded revenue from those initial low-volume shipments.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup></p>
+      </div>
+      <div class="fin-fig reveal" style="--d:.12s">
+        <p class="big">$11.2M</p>
+        <p class="big-cap">net cash from financing activities in the six months ended September 30, 2026, from the April 2026 registered direct offering and the at-the-market program<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      </div>
+    </div>
+    <div class="table-scroll reveal" style="--d:.16s" data-viz>
+      <table class="fin">
+        <caption>Condensed results, as filed on Form 10-Q (unaudited), US$ millions</caption>
+        <thead><tr><th scope="col">Period ended</th><th scope="col" class="num">3 months to<br>Sep 30, 2026</th><th scope="col" class="num">3 months to<br>Sep 30, 2025</th><th scope="col" class="num">6 months to<br>Sep 30, 2026</th><th scope="col" class="num">6 months to<br>Sep 30, 2025</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Total operating expenses</th><td class="num">$7.1M</td><td class="num">$7.8M</td><td class="num">$13.7M</td><td class="num">$14.6M</td></tr>
+          <tr><th scope="row">Net loss</th><td class="num">($7.1M)</td><td class="num">($7.8M)</td><td class="num">($13.6M)</td><td class="num">($14.5M)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fin-note reveal">Cash and cash equivalents were $5.1M at September 30, 2026, and 9,736,909 shares of common stock were outstanding at November 12, 2026.<sup class="fn"><a href="#fn-1">1</a></sup> Share figures reflect the 1-for-30 reverse stock split effective March 31, 2026. The company's fiscal year ends March 31; full statements and notes are in the <a href="https://www.sec.gov/Archives/edgar/data/1074871/000121390026120811/0001213900-26-120811-index.htm" target="_blank" rel="noopener">Form 10-Q</a> and <a href="https://www.sec.gov/Archives/edgar/data/1074871/000121390026073223/0001213900-26-073223-index.htm" target="_blank" rel="noopener">Form 10-K</a>.</p>
+  </div>
+</section>
+
+<section id="investors" class="split sec-white investors" aria-labelledby="iv-h">
+  <figure class="half photo">
+    <img src="img/homepage-video-poster.jpg" width="1280" height="720" loading="lazy" alt="A woman speaking to camera in a kitchen, from Modular Medical's homepage video">
+    <figcaption>From the company's homepage video. Company photograph, modularmedical.com.</figcaption>
+  </figure>
+  <div class="half"><div class="half-in">
+    <p class="eyebrow reveal">Investors</p>
+    <h2 id="iv-h" class="reveal" style="--d:.06s">Follow the Pivot launch.</h2>
+    <div class="iv-cta reveal" style="--d:.12s">
+      <a class="btn btn-primary" href="https://storage.googleapis.com/investably-app-documents/iYqh7TjYLZSij5q7l1Qh/documents/MODD-Investor-Presentation%20Dec-2026.pdf" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost" href="https://www.sec.gov/Archives/edgar/data/1074871/000121390026120811/0001213900-26-120811-index.htm" target="_blank" rel="noopener">Explore Quarterly Results</a>
+      <a class="btn btn-ghost" href="https://ir.modular-medical.com/alerts.php?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=modularmedical-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">Sign up for investor alerts</a>
+    </div>
+    <h3 class="news-h reveal">Recent news</h3>
+    <ol class="news reveal" style="--d:.06s">
+      <li><time datetime="2026-11-24">Nov 24, 2026</time><a href="https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/modular-medical-to-expand-pivot-commercial-launch-strategy-from-five-1255825" target="_blank" rel="noopener">Modular Medical To Expand Pivot Commercial Launch Strategy from Five to 15 U.S. Markets in 2027</a></li>
+      <li><time datetime="2026-11-19">Nov 19, 2026</time><a href="https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/modular-medical-secures-coverage-agreements-with-all-three-of-the-nat-1253503" target="_blank" rel="noopener">Modular Medical Secures Coverage Agreements with All Three of the Nation's Largest PBMs for Pivot Insulin Delivery System</a></li>
+      <li><time datetime="2026-11-09">Nov 9, 2026</time><a href="https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/modular-medical-completes-comprehensive-patient-market-research-study-1248739" target="_blank" rel="noopener">Modular Medical Completes Comprehensive Patient Market Research Study with Thrivable</a></li>
+      <li><time datetime="2026-09-03">Sep 3, 2026</time><a href="https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/modular-medical-announces-fda-clearance-of-pivot-tubeless-insulin-pat-1216140" target="_blank" rel="noopener">Modular Medical Announces FDA Clearance of Pivot Tubeless Insulin Patch Pump Enhancements</a></li>
+      <li><time datetime="2026-06-30">Jun 30, 2026</time><a href="https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/modular-medical-delivers-insulin-to-first-patients-on-pivot-tubeless-1184048" target="_blank" rel="noopener">Modular Medical Delivers Insulin to First Patients on Pivot Tubeless Insulin Patch Pump</a></li>
+      <li><time datetime="2026-04-09">Apr 9, 2026</time><a href="https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/modular-medical-receives-fda-510k-clearance-for-pivot-tubeless-insuli-1156363" target="_blank" rel="noopener">Modular Medical Receives FDA 510(k) Clearance for Pivot Tubeless Insulin Patch Pump</a></li>
+    </ol>
+    <div class="contact reveal">
+      <h3>Investor contact</h3>
+      <p><a href="mailto:IR@modular-medical.com">IR@modular-medical.com</a> &middot; KCSA Strategic Communications, <a href="mailto:ModularMedical@KCSA.com">ModularMedical@KCSA.com</a></p>
+      <p>Filings: <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001074871&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a> &middot; <a href="https://ir.modular-medical.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=modularmedical-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">Official investor relations site</a></p>
+    </div>
+  </div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <p class="foot-brand"><img class="foot-mark" src="img/logo.svg" width="141" height="62" alt="Modular Medical"></p>
+  <p class="footer-links"><a href="https://ir.modular-medical.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=modularmedical-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001074871&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://www.sec.gov/Archives/edgar/data/1074871/000121390026120811/0001213900-26-120811-index.htm" target="_blank" rel="noopener">Form 10-Q, Sep 30, 2026</a><a href="https://www.pivotpump.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=modularmedical-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">pivotpump.com</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://www.sec.gov/Archives/edgar/data/1074871/000121390026120811/0001213900-26-120811-index.htm" target="_blank" rel="noopener">Form 10-Q for the quarter ended September 30, 2026</a>, filed Nov 16, 2026: Pivot clearance and shipment history, revenue status, operating expenses, net loss, cash, financing cash flows, shares outstanding at Nov 12, 2026, the reverse stock split</li>
+  <li id="fn-2"><a href="https://storage.googleapis.com/investably-app-documents/iYqh7TjYLZSij5q7l1Qh/documents/MODD-Investor-Presentation%20Dec-2026.pdf" target="_blank" rel="noopener">Modular Medical investor presentation, December 2026</a>, posted on the company's investor relations site: corporate overview, US market estimates (Seagrove Partners 2024 Bluebook and 2021 HCP Perspectives), the almost-pumper estimate, Pivot features, the MODD pumping mechanism, launch timing, Inizio partnership, the management team</li>
+  <li id="fn-3">Press release dated Apr 9, 2026, <a href="https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/modular-medical-receives-fda-510k-clearance-for-pivot-tubeless-insuli-1156363" target="_blank" rel="noopener">&ldquo;Modular Medical Receives FDA 510(k) Clearance for Pivot Tubeless Insulin Patch Pump&rdquo;</a> (ACCESS Newswire)</li>
+  <li id="fn-4">Press release dated Nov 19, 2026, <a href="https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/modular-medical-secures-coverage-agreements-with-all-three-of-the-nat-1253503" target="_blank" rel="noopener">&ldquo;Modular Medical Secures Coverage Agreements with All Three of the Nation's Largest PBMs for Pivot Insulin Delivery System&rdquo;</a>, citing the MMIT Payor Report 2023 and Drug Channels Institute</li>
+  <li id="fn-5">Press release dated Nov 24, 2026, <a href="https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/modular-medical-to-expand-pivot-commercial-launch-strategy-from-five-1255825" target="_blank" rel="noopener">&ldquo;Modular Medical To Expand Pivot Commercial Launch Strategy from Five to 15 U.S. Markets in 2027&rdquo;</a>; percentages are the company's analysis of PurpleLab medical and pharmacy claims data, 24 months ended June 2025 (presentation, December 2026)</li>
+  <li id="fn-6">Press release dated Nov 9, 2026, <a href="https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/modular-medical-completes-comprehensive-patient-market-research-study-1248739" target="_blank" rel="noopener">&ldquo;Modular Medical Completes Comprehensive Patient Market Research Study with Thrivable, Reinforcing Strong Interest in Simplified Insulin Delivery&rdquo;</a>; the study was commissioned by Modular Medical</li>
+  <li id="fn-7">Press release dated Sep 3, 2026, <a href="https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/modular-medical-announces-fda-clearance-of-pivot-tubeless-insulin-pat-1216140" target="_blank" rel="noopener">&ldquo;Modular Medical Announces FDA Clearance of Pivot Tubeless Insulin Patch Pump Enhancements&rdquo;</a></li>
+  <li id="fn-8">Press release dated Jul 23, 2026, <a href="https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/modular-medical-announces-formation-of-pivot-innovation-council-and-a-1195214" target="_blank" rel="noopener">&ldquo;Modular Medical Announces Formation of Pivot Innovation Council and Appointment of Robert Gabbay, MD, PhD, FACP as Chairman&rdquo;</a></li>
+  <li id="fn-9">Press release dated Jun 30, 2026, <a href="https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/modular-medical-delivers-insulin-to-first-patients-on-pivot-tubeless-1184048" target="_blank" rel="noopener">&ldquo;Modular Medical Delivers Insulin to First Patients on Pivot Tubeless Insulin Patch Pump&rdquo;</a>, company boilerplate on the founder</li>
+</ol>
+</div>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Modular Medical investor relations website. It is not affiliated with, endorsed by, or maintained by Modular Medical, Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://ir.modular-medical.com/">ir.modular-medical.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to raise additional capital and to continue as a going concern, which its Form 10-K for the year ended March 31, 2026 and its Form 10-Q for the quarter ended September 30, 2026 say is subject to substantial doubt; the timing and success of the commercial launch of Pivot and its expansion to additional U.S. markets; whether the market accepts Pivot and whether health plans and plan sponsors adopt formulary coverage for it under the PBM agreements; the company's ability to manufacture Pivot at high volume; regulatory clearances in the United States and other jurisdictions; competition from established insulin pump makers; dilution from future equity financings; continued listing on Nasdaq; and the company's ability to protect its intellectual property. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from Modular Medical's quarterly report on Form 10-Q for the quarter ended September 30, 2026, its annual report on Form 10-K for the year ended March 31, 2026, its investor presentation dated December 2026, and press releases through November 24, 2026, the latest available when this page was built.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
